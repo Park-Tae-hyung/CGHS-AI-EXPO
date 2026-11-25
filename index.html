@@ -487,8 +487,8 @@ body.gOpen main{z-index:60}
     <div class="sh reveal"><div class="tag en">SCHEDULE</div><h2 style="font-size:clamp(26px,3.4vw,40px)">일정</h2></div>
     <div class="timeline">
       <div class="tl reveal" data-date="2026-11-12"><div class="dot"></div><b class="en">11.12</b><span>신청 안내 시작</span><small>예시집 공개·팀 구성</small></div>
-      <div class="tl reveal d1" data-date="2026-11-24"><div class="dot"></div><b class="en">11.24</b><span>신청 마감</span><small>이 사이트에서 제출</small></div>
-      <div class="tl reveal d2" data-date="2026-11-27"><div class="dot"></div><b class="en">11.27</b><span>선정·컨설팅</span><small>보완 요청은 ‘신청 확인’에서</small></div>
+      <div class="tl reveal d1" data-date="2026-11-27"><div class="dot"></div><b class="en">11.27</b><span>신청 마감(연장)</span><small>밤 11:59까지 이 사이트에서 제출</small></div>
+      <div class="tl reveal d2" data-date="2026-11-30"><div class="dot"></div><b class="en">11.30</b><span>선정·컨설팅</span><small>보완 요청은 ‘신청 확인’에서</small></div>
       <div class="tl reveal d3" data-date="2026-12-22"><div class="dot"></div><b class="en">12.22</b><span>제작·리허설</span><small>준비물 구입·8분 리허설</small></div>
       <div class="tl reveal d3" data-date="2026-12-31"><div class="dot"></div><b class="en">12.31</b><span>AI 박람회</span><small>1부 1학년 · 2부 2학년 관람</small></div>
     </div>
@@ -743,7 +743,7 @@ body.gOpen main{z-index:60}
 const SB_URL = "https://tntywsmcdnxtqrejawbh.supabase.co";
 const SB_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InRudHl3c21jZG54dHFyZWphd2JoIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTMwMDA1NDAsImV4cCI6MjEwODU3NjU0MH0.d7aXbEOQDNO9rWLQzjL7iq31xZHgiLkcTO4PLLEe2ro";
 const EXPO_DATE = new Date("2026-12-31T09:00:00+09:00");
-const DEFAULT_DEADLINE = new Date("2026-11-24T23:59:59+09:00");
+const DEFAULT_DEADLINE = new Date("2026-11-27T23:59:59+09:00");
 /* 같은 폴더의 assets/ 파일을 먼저 쓰고, 없으면 Higgsfield 원본 주소를 씁니다 */
 const MEDIA = {
   hero: ["assets/campus_ai.mp4", "https://d8j0ntlcm91z4.cloudfront.net/user_3FbbP9nGEx1ZGPmwNvdArD3Boyr/hf_20261110_052826_00b5edcd-1a65-4986-8acd-294b94942717.mp4", "https://d8j0ntlcm91z4.cloudfront.net/user_3FbbP9nGEx1ZGPmwNvdArD3Boyr/hf_20261110_052623_a977ea12-797f-49ec-8616-7326d3d6961d.mp4"],
@@ -1342,7 +1342,7 @@ const GUIDE_OWN=[
 ];
 const GUIDE_COMMON=[
 {s:[0,1,2,3,4,5],h:"모든 부스의 공통 일정",b:`<table class="gtbl"><tr><th>시기</th><th>할 일</th><th>끝났을 때 있어야 할 것</th></tr>
-<tr><td>신청 전<br>(11.12.~11.24.)</td><td>팀 3~4명 구성과 역할 나누기, 예시 고르기 또는 주제 정하기, 종이로 체험 흐름 그려 보기</td><td>제출한 신청서, 종이 시제품</td></tr>
+<tr><td>신청 전<br>(11.12.~11.27.)</td><td>팀 3~4명 구성과 역할 나누기, 예시 고르기 또는 주제 정하기, 종이로 체험 흐름 그려 보기</td><td>제출한 신청서, 종이 시제품</td></tr>
 <tr><td>선정·컨설팅<br>(11.27.)</td><td>선생님 의견 확인(사이트 ‘신청 확인’), 보완 요청 반영</td><td>확정된 부스 기획</td></tr>
 <tr><td>1주차<br>(11.30.~12.6.)</td><td>‘먼저 익힐 내용’ 공부, 데이터·카드·문제 만들기, 앱·코드 1차 완성, 준비물 구매 요청</td><td>처음부터 끝까지 한 번 돌아가는 1차 버전</td></tr>
 <tr><td>2주차<br>(12.7.~12.13.)</td><td>준비물 조립, 버그 수정과 디자인 다듬기, 진로 카드·AI 광고 제작</td><td>완성본, 진로 카드 시안, 광고</td></tr>
