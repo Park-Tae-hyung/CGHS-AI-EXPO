@@ -344,6 +344,7 @@ async function rpc(fn, args = {}) {
   const r = await fetch(`${SB_URL}/rest/v1/rpc/${fn}`, { method: "POST", headers: { apikey: SB_KEY, Authorization: `Bearer ${SB_KEY}`, "Content-Type": "application/json" }, body: JSON.stringify(args) });
   const t = await r.text(); let j = null; try { j = t ? JSON.parse(t) : null; } catch(e) {}
   if (!r.ok) { const code = (j && (j.message || j.hint)) || "오류"; const m = Object.keys(ERR).find(k => String(code).includes(k)); throw new Error(m ? ERR[m] : "잠시 뒤 다시 시도해 주세요."); }
+  if (j && typeof j === "object" && !Array.isArray(j) && j.error) throw new Error(ERR[j.error] || "잠시 뒤 다시 시도해 주세요.");
   return j;
 }
 function toast(m) { const t = $("#toast"); t.textContent = m; t.classList.add("on"); clearTimeout(toast.h); toast.h = setTimeout(() => t.classList.remove("on"), 3000); }

@@ -67,7 +67,7 @@ Deno.serve(async (req) => {
       const { sid, pin, endpoint } = body;
       if (!sid || !pin || !endpoint) return json({ error: "BAD_REQUEST" }, 400);
       const who = await db.rpc("expo_bk__who", { p_sid: String(sid), p_pin: String(pin) });
-      if (!who.data) return json({ error: "NOT_FOUND" }, 403);
+      if (!who.data || String(who.data).startsWith("!")) return json({ error: "NOT_FOUND" }, 403);
       const { data: s } = await db.from("expo_bk_push").select("id,endpoint,p256dh,auth,last_test").eq("sid", who.data).eq("endpoint", endpoint).maybeSingle();
       if (!s) return json({ error: "NO_SUB" }, 404);
       if (s.last_test && Date.now() - new Date(s.last_test).getTime() < 20000) return json({ error: "WAIT" }, 429);
