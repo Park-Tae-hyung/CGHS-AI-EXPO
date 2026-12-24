@@ -6,6 +6,13 @@
 <title>2026 천안여고 AI 박람회 · AI 부스 체험 신청</title>
 <meta name="description" content="2026 천안여고 AI 박람회 25개 학생 부스 체험을 타임별로 신청해요. 오전 2학년, 오후 1학년 · 1타임 5명.">
 <meta name="theme-color" content="#14204a">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="AI 부스">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="preconnect" href="https://cdn.jsdelivr.net">
 <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" rel="stylesheet">
 <style>
@@ -168,6 +175,14 @@ input.in:focus{outline:2px solid #3c6ce0;border-color:transparent}
 .toast.on{transform:translateX(-50%);opacity:1}
 footer{text-align:center;font-size:12.5px;color:var(--ink2);padding:20px 0 10px}
 footer a{color:var(--ink2)}
+.nbox{margin-top:14px;border-radius:16px;padding:14px;background:linear-gradient(135deg,#0a1a6b,#1036c9);color:#fff}
+.nbox h5{font-size:16px;font-weight:900;margin-bottom:4px}
+.nbox p{font-size:13.5px;color:#d7e2ff;margin:4px 0}
+.nbox .btn{margin-top:8px}
+.nbox .btn.ghost{background:rgba(255,255,255,.14);color:#fff}
+.nbox .on{color:var(--cyan);font-weight:900}
+.nbox ol{margin:6px 0 2px 20px;font-size:14px;font-weight:700}
+.nbox .two{display:flex;gap:6px;flex-wrap:wrap}.nbox .two .btn{flex:1;width:auto}
 .panel{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px;margin:14px 0}
 /* admin */
 .adm table{width:100%;border-collapse:collapse;font-size:14px;background:#fff}
@@ -203,7 +218,7 @@ footer a{color:var(--ink2)}
     <div>
       <h1>AI 부스 <em>체험 신청</em></h1>
       <p>2026 천안여자고등학교 AI 박람회 · 학생들이 직접 만든 25개 AI 체험 부스</p>
-      <div class="sch"><span>📅 <b id="fDate">12. 31.(목)</b></span><span>👥 1타임 <b id="fCap">5</b>명</span><span>🎟️ 1인 최대 <b id="fMax">3</b>개 부스</span></div>
+      <div class="sch"><span>📅 <b id="fDate">12. 31.(목)</b></span><span>👥 타임당 <b id="fCap">5</b>명 안팎</span><span>🔔 5분 전 휴대폰 알림</span></div>
     </div>
   </div>
 </header>
@@ -248,6 +263,7 @@ footer a{color:var(--ink2)}
       <button class="btn" id="mGo" style="margin-top:10px">내 신청 보기</button>
       <p class="help" style="margin-top:8px">신청을 취소하면 그 자리는 다른 친구가 신청할 수 있어요.</p>
     </div>
+    <div class="nbox hide" id="nboxMine"></div>
     <div class="list" id="mList"></div>
   </section>
 
@@ -292,7 +308,10 @@ const ERR = {
   FULL: "방금 마감됐어요. 다른 타임을 골라 주세요.",
   NOT_FOUND: "신청 내역이 없어요.",
   BAD_PW: "관리 비밀번호가 맞지 않아요.",
-  HAS_REGS: "이미 신청자가 있어서 바꿀 수 없어요. 그 부스 신청을 먼저 비우세요."
+  HAS_REGS: "이미 신청자가 있어서 바꿀 수 없어요. 그 부스 신청을 먼저 비우세요.",
+  BAD_CAP: "정원은 1~30명으로 적어 주세요.",
+  BAD_SUB: "이 휴대폰은 알림을 받을 수 없어요. 캘린더 알림을 써 주세요.",
+  TOO_MANY: "알림 받을 기기는 4대까지예요."
 };
 async function rpc(fn, args = {}) {
   const r = await fetch(`${SB_URL}/rest/v1/rpc/${fn}`, { method: "POST", headers: { apikey: SB_KEY, Authorization: `Bearer ${SB_KEY}`, "Content-Type": "application/json" }, body: JSON.stringify(args) });
@@ -335,7 +354,7 @@ function renderFacts() {
   if (!S) return; const c = S.config; const d = new Date(c.date + "T00:00:00+09:00");
   $("#fDate").textContent = `${d.getMonth() + 1}. ${d.getDate()}.(${"일월화수목금토"[d.getDay()]})`;
   $("#fAm").textContent = `${hm("am", 0)}–${hm("am", c.total)}`; $("#fPm").textContent = `${hm("pm", 0)}–${hm("pm", c.total)}`;
-  $("#fCap").textContent = c.cap; $("#fMax").textContent = c.max;
+  $("#fCap").textContent = c.cap;
   const s = sessOfGrade(grade);
   const closed = !c.open || (s && !sessOpen(s));
   $("#closedBanner").textContent = !c.open ? "지금은 신청을 받지 않아요. 선생님 안내를 기다려 주세요." : `${s ? sessName(s) : ""} 신청은 아직 열리지 않았어요. 선생님 안내를 기다려 주세요.`;
@@ -350,7 +369,7 @@ function renderFilters() {
   $("#filters").innerHTML = keys.map(k => `<button class="chip ${k === cat ? "on" : ""}" data-a="${k}">${k === "all" ? "전체 25" : `${CATS[k].name} ${BOOTHS.filter(b => b.cat === k).length}`}</button>`).join("");
   $("#catq").textContent = cat === "all" ? "관심 있는 주제를 골라 보세요." : `💡 ${CATS[cat].q}`;
 }
-function seatInfo(t, sess) { const arr = t[sess] || []; const total = t.n * S.config.cap, used = arr.reduce((a, c) => a + c, 0); return { total, used, left: total - used }; }
+function seatInfo(t, sess) { const arr = t[sess] || []; const total = t.n * t.cap, used = arr.reduce((a, c) => a + c, 0); return { total, used, left: total - used }; }
 function renderGrid() {
   if (!S) { $("#grid").innerHTML = `<div class="empty">불러오는 중…</div>`; return; }
   const q = query.trim(), sess = sessOfGrade(grade);
@@ -402,17 +421,17 @@ function openBooth(code) {
 }
 function renderSlots() {
   const t = teamState(openCode); if (!t || !$("#slots")) return;
-  $("#slotHelp").textContent = `· 1타임 ${t.dur}분 · ${S.config.cap}명 · 타임 사이 ${S.config.prep}분 준비`;
+  $("#slotHelp").textContent = `· 1타임 ${t.dur}분 · ${t.cap}명 · 타임 사이 ${S.config.prep}분 준비`;
   $("#stabs").innerHTML = ["am", "pm"].map(s => { const si = seatInfo(t, s);
     return `<button class="stab ${openSess === s ? "on" : ""}" data-s="${s}"><b>${sessName(s)}</b><small>${hm(s, 0)}~${hm(s, S.config.total)} · 남은 자리 ${si.left}</small></button>`; }).join("");
   $$("#stabs .stab").forEach(el => el.onclick = () => { openSess = el.dataset.s; pickSlot = null; $("#formBox").innerHTML = ""; renderSlots(); });
   const myHere = mine.find(m => m.code === openCode), arr = t[openSess] || [], now = new Date();
   $("#slots").innerHTML = Array.from({ length: t.n }, (_, k) => {
-    const { s, e } = slotTimes(t, k), c = arr[k] || 0, full = c >= S.config.cap, isMine = myHere && myHere.sess === openSess && myHere.slot === k;
+    const { s, e } = slotTimes(t, k), c = arr[k] || 0, full = c >= t.cap, isMine = myHere && myHere.sess === openSess && myHere.slot === k;
     const past = now > slotStart(openSess, k, t);
     return `<button class="slot ${full ? "full" : ""} ${past && !isMine ? "past" : ""} ${pickSlot === k ? "sel" : ""} ${isMine ? "mine" : ""}" data-k="${k}" ${(full || past) && !isMine ? "disabled" : ""}>
       <div class="k">${k + 1}타임</div><div class="t">${hm(openSess, s)}~${hm(openSess, e)}</div>
-      <div class="c">${isMine ? "✅ 내 신청" : past ? "지난 타임" : full ? "마감" : `${c}/${S.config.cap}명 · ${S.config.cap - c}자리 남음`}</div></button>`;
+      <div class="c">${isMine ? "✅ 내 신청" : past ? "지난 타임" : full ? "마감" : `${c}/${t.cap}명 · ${t.cap - c}자리 남음`}</div></button>`;
   }).join("");
   $$("#slots .slot").forEach(el => el.onclick = () => {
     if (myHere) { toast("이 부스는 이미 신청했어요. [내 신청]에서 확인해요."); return; }
@@ -430,7 +449,7 @@ function renderForm() {
     <div class="row"><label>학번 (5자리)<input class="in" id="fSid" inputmode="numeric" maxlength="5" placeholder="예: ${gradeOfSess(openSess)}0305" value="${esc(me.sid || "")}"></label>
     <label>이름<input class="in" id="fName" maxlength="6" placeholder="예: 김천안" value="${esc(me.name || "")}"></label></div>
     <label>비밀번호 (숫자 4자리)<input class="in" id="fPin" type="password" inputmode="numeric" maxlength="4" placeholder="내 신청 확인·취소할 때 써요"></label>
-    <p class="help">처음 정한 비밀번호를 다른 부스 신청에도 똑같이 써요. 1인 최대 ${S.config.max}개, 같은 시간대는 한 곳만 신청할 수 있어요.</p>
+    <p class="help">처음 정한 비밀번호를 다른 부스 신청에도 똑같이 써요. 여러 부스를 신청할 수 있지만, 시간이 겹치는 타임은 한 곳만 신청할 수 있어요.</p>
     <button class="btn gold" id="fGo">이 시간으로 신청하기</button></div>`;
   $("#fGo").onclick = submit;
   setTimeout(() => $("#formBox").scrollIntoView({ behavior: "smooth", block: "nearest" }), 50);
@@ -447,7 +466,7 @@ async function submit() {
   const btn = $("#fGo"); btn.disabled = true; btn.textContent = "신청하는 중…";
   try {
     const r = await rpc("expo_bk_register", { p_code: openCode, p_slot: pickSlot, p_sid: sid, p_name: name, p_pin: pin });
-    me.sid = sid; me.name = name.replace(/\s/g, ""); store.set("bk_me", me); grade = g; store.set("bk_grade", g); renderGrade();
+    PIN = pin; me.sid = sid; me.name = name.replace(/\s/g, ""); store.set("bk_me", me); grade = g; store.set("bk_grade", g); renderGrade();
     const sess = SK[r.sess];
     mine = mine.filter(m => m.code !== openCode).concat([{ code: openCode, slot: r.slot, sess, s: r.s, e: r.e, id: r.id }]); store.set("bk_mine2", mine);
     await load(); showTicket(openCode, sess, r.slot, r.s, r.e);
@@ -461,15 +480,17 @@ function showTicket(code, sess, slot, s, e) {
         <div style="font-size:21px;font-weight:900;margin:4px 0">${title(b)}</div>
         <div class="when">${hm(sess, s)}~${hm(sess, e)}</div><div style="font-weight:800;opacity:.9">${sessName(sess)} · ${slot + 1}타임</div></div>
       <div class="who">${esc(me.sid)} ${esc(me.name)} · 팀 ${esc(b.team)}</div></div>
+      <div class="nbox" id="nbox"></div>
       <p class="note" style="margin-top:12px">⏰ 시작 2~3분 전까지 부스 앞에 와 주세요. 늦으면 기다리는 친구에게 자리가 넘어갈 수 있어요.<br>📱 이 화면을 캡처해 두거나 [내 신청]에서 다시 볼 수 있어요.</p>
       <button class="btn ghost" style="margin-top:12px" onclick="closeSheet()">다른 부스 더 보기</button></div>`);
+  renderNotify(me.sid, PIN);
 }
 
 async function loadMine() {
   const sid = $("#mSid").value.trim(), pin = $("#mPin").value.trim();
   if (!/^\d{5}$/.test(sid)) return toast(ERR.BAD_SID); if (!/^\d{4}$/.test(pin)) return toast(ERR.BAD_PIN);
   try {
-    const list = await rpc("expo_bk_mine", { p_sid: sid, p_pin: pin });
+    const list = await rpc("expo_bk_mine", { p_sid: sid, p_pin: pin }); PIN = pin;
     mine = list.map(x => ({ code: x.code, slot: x.slot, sess: SK[x.sess], s: x.s, e: x.e, id: x.id })); store.set("bk_mine2", mine);
     if (list[0]) { me.sid = sid; me.name = list[0].name; store.set("bk_me", me); grade = +sid[0]; store.set("bk_grade", grade); renderGrade(); renderFacts(); }
     $("#mList").innerHTML = mine.length ? mine.map(x => { const b = BY[x.code]; const T = b ? TH(b) : THEMES.blue;
@@ -481,6 +502,7 @@ async function loadMine() {
       try { await rpc("expo_bk_cancel", { p_sid: sid, p_pin: pin, p_id: +el.dataset.id }); toast("취소했어요"); await load(); loadMine(); } catch (e) { toast(e.message); }
     });
     renderGrid();
+    if (list.length) { $("#nboxMine").classList.remove("hide"); renderNotify(sid, pin, "#nboxMine"); } else $("#nboxMine").classList.add("hide");
   } catch (e) { toast(e.message); }
 }
 $("#mGo").onclick = loadMine;
@@ -515,12 +537,12 @@ function renderAdmin() {
   const rows = BOOTHS.map(b => { const t = teamState(b.code); if (!t) return "";
     return `<tr><td>${b.no}</td><td><b>${esc(b.title)}</b><br><span class="help">${esc(b.team)}</span></td>
       <td><input class="num" type="number" min="2" max="60" value="${t.dur}" data-dur="${b.code}"> 분</td>
-      <td>${t.n}타임</td><td>${cnt(b.code, "am")}/${t.n * c.cap}</td><td>${cnt(b.code, "pm")}/${t.n * c.cap}</td></tr>`; }).join("");
+      <td><input class="num" type="number" min="1" max="30" value="${t.own_cap ?? ""}" placeholder="${c.cap}" data-cap="${b.code}"> 명</td><td>${t.n}타임</td><td>${cnt(b.code, "am")}/${t.n * t.cap}</td><td>${cnt(b.code, "pm")}/${t.n * t.cap}</td></tr>`; }).join("");
   const rosters = BOOTHS.map(b => { const t = teamState(b.code); if (!t) return ""; const tot = cnt(b.code, "am") + cnt(b.code, "pm");
     return `<details><summary>${b.no}. ${esc(b.title)} — 오전 ${cnt(b.code, "am")}명 · 오후 ${cnt(b.code, "pm")}명</summary><div class="roster">
       ${["am", "pm"].map(s => { const list = by[b.code + "|" + SN[s]] || [];
         return `<div class="ss">${sessName(s)}</div>` + Array.from({ length: t.n }, (_, k) => { const { s: a, e } = slotTimes(t, k); const ps = list.filter(r => r.slot === k);
-          return `<div style="margin:6px 0"><b>${k + 1}타임 ${hm(s, a)}~${hm(s, e)}</b> (${ps.length}/${c.cap})<br>${ps.map(r => `<span style="display:inline-flex;gap:4px;align-items:center;margin:3px 6px 0 0;background:#f2f4fa;border-radius:8px;padding:3px 8px">${esc(r.sid)} ${esc(r.name)} <button class="del" data-id="${r.id}" title="삭제" style="color:#b02020;font-weight:900">×</button></span>`).join("") || '<span class="help">없음</span>'}</div>`; }).join(""); }).join("")}
+          return `<div style="margin:6px 0"><b>${k + 1}타임 ${hm(s, a)}~${hm(s, e)}</b> (${ps.length}/${t.cap})${ps.some(r => r.noti) ? " 🔔" : ""}<br>${ps.map(r => `<span style="display:inline-flex;gap:4px;align-items:center;margin:3px 6px 0 0;background:#f2f4fa;border-radius:8px;padding:3px 8px">${esc(r.sid)} ${esc(r.name)} <button class="del" data-id="${r.id}" title="삭제" style="color:#b02020;font-weight:900">×</button></span>`).join("") || '<span class="help">없음</span>'}</div>`; }).join(""); }).join("")}
       ${tot ? `<button class="btn sm red" data-clear="${b.code}">이 부스 신청 모두 비우기</button>` : ""}</div></details>`; }).join("");
   box.innerHTML = `<div class="panel noprint"><h3 style="margin-bottom:10px">⚙️ 운영 설정</h3><div class="grid2">
       <label>신청 전체<select class="in" id="cOpen"><option value="1" ${c.open ? "selected" : ""}>열기</option><option value="0" ${!c.open ? "selected" : ""}>닫기(마감)</option></select></label>
@@ -530,8 +552,7 @@ function renderAdmin() {
       <label>오후 체험 시작<input class="in" type="time" id="cPm" value="${c.pm}"></label>
       <label>운영 시간(분)<input class="in" type="number" id="cTotal" value="${c.total}"></label>
       <label>타임 사이 준비(분)<input class="in" type="number" id="cPrep" value="${c.prep}"></label>
-      <label>타임당 정원(명)<input class="in" type="number" id="cCap" value="${c.cap}"></label>
-      <label>1인 최대 신청(개)<input class="in" type="number" id="cMax" value="${c.max}"></label></div>
+      <label>기본 타임당 정원(명)<input class="in" type="number" id="cCap" value="${c.cap}"></label></div>
       <button class="btn" id="cSave" style="margin-top:12px">설정 저장</button>
       <p class="help" style="margin-top:6px">학번 첫 자리로 오전·오후가 자동으로 정해져요(오전 ${gradeOfSess("am")}학년, 오후 ${gradeOfSess("pm")}학년). 오전·오후 정원은 따로 계산해요. 운영·준비 시간은 신청자가 없을 때만 바꿀 수 있어요.</p></div>
     <div class="panel noprint"><h3>📲 신청 QR · 인쇄물</h3><div class="qrs" style="margin-top:8px">
@@ -540,15 +561,21 @@ function renderAdmin() {
       <p><a href="qr_poster.pdf" target="_blank">전체 신청 포스터 (A4)</a></p>
       <p><a href="qr_booths.pdf" target="_blank">25개 부스별 QR 포스터 (A4 25쪽)</a></p>
       <p class="help">부스별 QR은 <b>?b=번호</b> 주소라 찍으면 그 부스 신청 화면이 바로 열려요.</p></div></div></div>
+    <div class="panel noprint"><h3 style="margin-bottom:6px">🔔 체험 5분 전 휴대폰 알림</h3>
+      <p>알림 켠 학생 <b>${AD.push?.students ?? 0}</b>명 · 기기 <b>${AD.push?.devices ?? 0}</b>대 · 보낸 알림 <b>${AD.push?.sent ?? 0}</b>건</p>
+      <p class="help" style="margin:4px 0 8px">매분 서버가 확인해서, 알림을 켠 학생에게 체험 시작 5분 전에 보내요. 박람회가 끝나면 구독을 지워 주세요.</p>
+      <button class="btn sm red" id="pClear">알림 구독 모두 지우기</button></div>
     <div class="panel noprint"><h3 style="margin-bottom:6px">⏱ 부스별 체험 시간 (1타임 길이)</h3>
-      <p class="help" style="margin-bottom:8px">숫자를 고치면 바로 저장돼요. 신청자가 있는 부스는 먼저 비워야 바꿀 수 있어요. 타임 수 = (운영 ${c.total}분 + 준비 ${c.prep}분) ÷ (체험 + 준비 ${c.prep}분)의 몫</p>
-      <div style="overflow-x:auto"><table><tr><th>#</th><th>부스</th><th>1타임</th><th>타임 수</th><th>오전</th><th>오후</th></tr>${rows}</table></div></div>
+      <p class="help" style="margin-bottom:8px">숫자를 고치면 바로 저장돼요. 신청자가 있는 부스는 먼저 비워야 바꿀 수 있어요. 타임 수 = (운영 ${c.total}분 + 준비 ${c.prep}분) ÷ (체험 + 준비 ${c.prep}분)의 몫 · 타임당 정원을 비우면 기본 ${c.cap}명이에요.</p>
+      <div style="overflow-x:auto"><table><tr><th>#</th><th>부스</th><th>1타임</th><th>타임당 정원</th><th>타임 수</th><th>오전</th><th>오후</th></tr>${rows}</table></div></div>
     <div class="panel noprint"><h3 style="margin-bottom:6px">📋 신청 명단 (오전 ${regs.filter(r => r.sess === 1).length}명 · 오후 ${regs.filter(r => r.sess === 2).length}명)</h3>
       <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px"><button class="btn sm" id="aCsv">엑셀(CSV) 내려받기</button>
         <button class="btn sm ghost" data-print="am">오전 명단 인쇄</button><button class="btn sm ghost" data-print="pm">오후 명단 인쇄</button><button class="btn sm ghost" id="aRefresh">새로고침</button></div>
       ${rosters}</div>`;
-  $("#cSave").onclick = () => adminCall("expo_bk_admin_config", { p_am: $("#cAm").value, p_pm: $("#cPm").value, p_open: $("#cOpen").value === "1", p_open_am: $("#cOpenAm").value === "1", p_open_pm: $("#cOpenPm").value === "1", p_max: +$("#cMax").value, p_cap: +$("#cCap").value, p_total: +$("#cTotal").value, p_prep: +$("#cPrep").value });
+  $("#cSave").onclick = () => adminCall("expo_bk_admin_config", { p_am: $("#cAm").value, p_pm: $("#cPm").value, p_open: $("#cOpen").value === "1", p_open_am: $("#cOpenAm").value === "1", p_open_pm: $("#cOpenPm").value === "1", p_max: c.max, p_cap: +$("#cCap").value, p_total: +$("#cTotal").value, p_prep: +$("#cPrep").value });
   $$("[data-dur]").forEach(el => el.onchange = () => adminCall("expo_bk_admin_dur", { p_code: el.dataset.dur, p_dur: +el.value }));
+  $$("[data-cap]").forEach(el => el.onchange = () => adminCall("expo_bk_admin_cap", { p_code: el.dataset.cap, p_cap: el.value === "" ? null : +el.value }));
+  $("#pClear").onclick = () => { if (confirm("휴대폰 알림 구독을 모두 지울까요? 박람회가 끝난 뒤에 눌러 주세요.")) adminCall("expo_bk_admin_push_clear", {}); };
   $$(".del").forEach(el => el.onclick = () => { if (confirm("이 신청을 삭제할까요?")) adminCall("expo_bk_admin_del", { p_id: +el.dataset.id, p_code: null }); });
   $$("[data-clear]").forEach(el => el.onclick = () => { if (confirm("이 부스의 오전·오후 신청을 모두 지울까요? 되돌릴 수 없어요.")) adminCall("expo_bk_admin_del", { p_id: null, p_code: el.dataset.clear }); });
   $("#aRefresh").onclick = () => adminCall("expo_bk_admin", {}, true);
@@ -571,9 +598,85 @@ function printRoster(by, s) {
   window.print();
 }
 
+/* ===== 체험 5분 전 휴대폰 알림 ===== */
+let PIN = null; // 비밀번호는 저장하지 않고 이 화면에서만 기억해요
+const VAPID = "BIyt0ZFeUJegEU6NOMAez7P_bwhOm9bCnUE7cvG2Eg6YPn694Xh-JuvwecVglkmnG-jLYnKQpJq3lEwEHDAwGMA";
+const FN = `${SB_URL}/functions/v1/expo-bk-notify`;
+const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+const isStandalone = () => matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
+const pushOK = () => "serviceWorker" in navigator && "PushManager" in window && "Notification" in window;
+function b64u(s) { const p = "=".repeat((4 - s.length % 4) % 4); const b = atob((s + p).replace(/-/g, "+").replace(/_/g, "/")); return Uint8Array.from(b, c => c.charCodeAt(0)); }
+async function getSub() { if (!pushOK()) return null; const r = await navigator.serviceWorker.getRegistration(); return r ? r.pushManager.getSubscription() : null; }
+const calBtn = `<button class="btn ghost" data-n="cal">📅 휴대폰 캘린더에 넣기 (5분 전 알림)</button>`;
+async function renderNotify(sid, pin, sel = "#nbox") {
+  const box = $(sel); if (!box) return;
+  let h = `<h5>🔔 체험 5분 전에 휴대폰으로 알려 줄까요?</h5>`;
+  if (!sid || !pin) {
+    h += `<p>[내 신청]에서 학번과 비밀번호를 넣으면 알림을 켤 수 있어요.</p>`;
+  } else if (isIOS && !isStandalone()) {
+    h += `<p>아이폰은 홈 화면에 추가한 뒤에 알림을 받을 수 있어요. (iOS 16.4 이상)</p>
+      <ol><li>Safari 아래쪽 <b>공유 버튼(□↑)</b>을 눌러요</li><li><b>'홈 화면에 추가'</b>를 눌러요</li><li>홈 화면의 <b>'AI 부스'</b> 아이콘으로 열고 [내 신청]에서 알림을 켜요</li></ol>
+      <p>지금 바로 하려면 캘린더 알림도 좋아요.</p>${calBtn}`;
+  } else if (!pushOK()) {
+    h += `<p>이 브라우저는 알림을 지원하지 않아요. 크롬이나 삼성 인터넷으로 열거나, 캘린더 알림을 써 주세요.</p>${calBtn}`;
+  } else if (Notification.permission === "denied") {
+    h += `<p>알림이 차단되어 있어요. 브라우저 주소창의 자물쇠(또는 ⋮ → 설정 → 사이트 설정 → 알림)에서 <b>허용</b>으로 바꾼 뒤 다시 눌러 주세요.</p>
+      <div class="two"><button class="btn gold" data-n="on">다시 시도</button>${calBtn}</div>`;
+  } else {
+    const sub = await getSub(); let on = false;
+    if (sub && Notification.permission === "granted") { try { on = await rpc("expo_bk_push_has", { p_sid: sid, p_pin: pin, p_endpoint: sub.endpoint }); } catch (e) {} }
+    h += on ? `<p class="on">✅ 알림이 켜져 있어요. 신청한 모든 부스의 시작 5분 전에 알려 줄게요.</p>
+        <p>휴대폰이 무음이어도 알림 배너는 떠요. 배터리 절약 모드는 꺼 두세요.</p>
+        <div class="two"><button class="btn ghost" data-n="test">테스트 알림 받기</button><button class="btn ghost" data-n="off">알림 끄기</button></div>`
+      : `<p>한 번만 켜 두면 신청한 모든 부스의 체험 시작 5분 전에 알림이 와요.</p>
+        <button class="btn gold" data-n="on">🔔 5분 전 알림 켜기</button>`;
+    h += `<p style="margin-top:8px;font-size:12px">알림이 오지 않을 때를 대비해 캘린더에도 넣어 둘 수 있어요.</p>${calBtn}`;
+  }
+  box.innerHTML = h;
+  box.querySelectorAll("[data-n]").forEach(b => b.onclick = () => notifyAct(b.dataset.n, sid, pin, sel, b));
+}
+async function notifyAct(act, sid, pin, sel, btn) {
+  if (act === "cal") return downloadIcs();
+  btn.disabled = true;
+  try {
+    if (act === "on") {
+      const perm = await Notification.requestPermission();
+      if (perm !== "granted") { toast("알림을 허용해야 받을 수 있어요."); return renderNotify(sid, pin, sel); }
+      const reg = await navigator.serviceWorker.register("sw.js"); await navigator.serviceWorker.ready;
+      const sub = (await reg.pushManager.getSubscription()) || (await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: b64u(VAPID) }));
+      const j = sub.toJSON();
+      await rpc("expo_bk_push_save", { p_sid: sid, p_pin: pin, p_endpoint: j.endpoint, p_p256dh: j.keys.p256dh, p_auth: j.keys.auth });
+      toast("알림을 켰어요! 테스트 알림으로 확인해 보세요.");
+    } else if (act === "off") {
+      const sub = await getSub(); if (sub) await rpc("expo_bk_push_off", { p_sid: sid, p_pin: pin, p_endpoint: sub.endpoint });
+      toast("알림을 껐어요.");
+    } else if (act === "test") {
+      const sub = await getSub(); if (!sub) throw new Error("알림을 먼저 켜 주세요.");
+      const r = await fetch(FN, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ action: "test", sid, pin, endpoint: sub.endpoint }) });
+      const j = await r.json().catch(() => ({}));
+      if (r.status === 429) toast("잠시 뒤에 다시 눌러 주세요."); else if (!r.ok || !j.sent) toast("알림을 보내지 못했어요. 알림을 껐다가 다시 켜 주세요."); else toast("테스트 알림을 보냈어요. 휴대폰을 확인해 보세요!");
+    }
+  } catch (e) { toast(/[가-힣]/.test(e.message || "") ? e.message : "알림을 켜지 못했어요. 시크릿 창이 아닌 일반 창에서 다시 해 보거나 캘린더 알림을 써 주세요."); }
+  renderNotify(sid, pin, sel);
+}
+function downloadIcs() {
+  if (!mine.length || !S) return toast("신청한 부스가 없어요.");
+  const z = d => d.toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, "");
+  const at = (sess, off) => new Date(`${S.config.date}T${hm(sess, off)}:00+09:00`);
+  const ev = mine.map(x => { const b = BY[x.code]; const name = b ? `BOOTH ${String(b.no).padStart(2, "0")} ${b.title}` : x.code;
+    return ["BEGIN:VEVENT", `UID:cghs-ai-expo-${x.id || x.code}@booth`, `DTSTAMP:${z(new Date())}`, `DTSTART:${z(at(x.sess, x.s))}`, `DTEND:${z(at(x.sess, x.e))}`,
+      `SUMMARY:AI 박람회 · ${name}`, `LOCATION:천안여고 AI 박람회 · BOOTH ${b ? String(b.no).padStart(2, "0") : ""}`, `DESCRIPTION:${x.slot + 1}타임 · 시작 2~3분 전까지 부스 앞으로 와 주세요.`,
+      "BEGIN:VALARM", "ACTION:DISPLAY", "TRIGGER:-PT5M", `DESCRIPTION:5분 뒤 ${name} 체험 시작!`, "END:VALARM", "END:VEVENT"].join("\r\n"); });
+  const ics = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//CGHS//AI EXPO BOOTH//KO", "CALSCALE:GREGORIAN", "METHOD:PUBLISH", ...ev, "END:VCALENDAR"].join("\r\n");
+  if (isIOS) { location.href = "data:text/calendar;charset=utf-8," + encodeURIComponent(ics); return; }
+  const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([ics], { type: "text/calendar;charset=utf-8" })); a.download = "AI박람회_부스체험.ics"; a.click();
+  toast("받은 파일을 열면 캘린더에 들어가요.");
+}
+if (pushOK()) navigator.serviceWorker.getRegistration().then(r => { if (r) r.update().catch(() => {}); });
+
 /* 시작 */
 renderGrade(); renderFilters(); renderGrid(); load();
-if (location.hash === "#mine") setTab("mine"); else if (location.hash === "#admin") setTab("admin");
+if (location.hash === "#mine" || (isStandalone() && !new URLSearchParams(location.search).get("b"))) setTab("mine"); else if (location.hash === "#admin") setTab("admin");
 const qp = new URLSearchParams(location.search).get("b"); // ?b=번호 → 그 부스 신청 화면 바로 열기
 if (qp) { const b = BOOTHS.find(x => String(x.no) === String(+qp) || x.code === qp); if (b) { const w = setInterval(() => { if (S) { clearInterval(w); openBooth(b.code); } }, 150); } }
 </script>

@@ -1,0 +1,15 @@
+{
+  "name": "2026 천안여고 AI 박람회 · AI 부스 체험 신청",
+  "short_name": "AI 부스",
+  "description": "AI 부스 체험 신청과 체험 5분 전 알림",
+  "start_url": "./#mine",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#14204a",
+  "theme_color": "#14204a",
+  "lang": "ko",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}
