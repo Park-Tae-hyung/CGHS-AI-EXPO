@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>2026 천안여고 AI 박람회 · 부스 체험 신청</title>
+<meta name="description" content="2026 천안여고 AI 박람회 25개 학생 부스 체험을 타임별로 신청해요. 1타임 5명.">
+<meta name="theme-color" content="#14204a">
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" rel="stylesheet">
+<style>
+:root{--ink:#14204a;--ink2:#4a5578;--line:#e3e7f1;--bg:#f5f7fc;--card:#fff;--gold:#f2b632;--ok:#0f8a6c;--bad:#d23c3c;--r:16px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{font-family:Pretendard,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;background:var(--bg);color:var(--ink);line-height:1.5;min-height:100vh;padding-bottom:calc(80px + env(safe-area-inset-bottom))}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+.wrap{max-width:1080px;margin:0 auto;padding:0 16px}
+header.hero{background:radial-gradient(120% 140% at 0% 0%,#2a3f8f 0%,#14204a 55%,#0b1230 100%);color:#fff;padding:28px 0 22px;position:relative;overflow:hidden}
+header.hero:after{content:"";position:absolute;right:-60px;top:-60px;width:260px;height:260px;border-radius:50%;background:radial-gradient(circle,rgba(242,182,50,.35),transparent 70%)}
+.eyebrow{display:inline-block;font-size:13px;font-weight:700;letter-spacing:.02em;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);padding:4px 10px;border-radius:99px}
+h1{font-size:clamp(24px,5.4vw,36px);font-weight:900;margin:10px 0 6px;letter-spacing:-.02em}
+h1 em{font-style:normal;color:var(--gold)}
+.hero p{color:#d6dcf3;font-size:15px}
+.facts{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.fact{background:rgba(255,255,255,.1);border-radius:12px;padding:8px 12px;font-size:14px}
+.fact b{color:var(--gold);font-weight:800}
+.tabs{position:sticky;top:0;z-index:20;background:rgba(245,247,252,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.tabs .wrap{display:flex;gap:6px;padding-top:10px;padding-bottom:10px;align-items:center}
+.tab{padding:9px 14px;border-radius:99px;font-weight:700;font-size:15px;color:var(--ink2)}
+.tab.on{background:var(--ink);color:#fff}
+.tabs .sp{flex:1}
+.closed-banner{background:#fff1f1;border:1px solid #f5c2c2;color:#a62626;border-radius:12px;padding:10px 14px;margin:14px 0 0;font-weight:700;display:none}
+.filters{display:flex;gap:6px;overflow-x:auto;padding:14px 0 4px;scrollbar-width:none}
+.filters::-webkit-scrollbar{display:none}
+.chip{flex:none;padding:7px 12px;border-radius:99px;background:#fff;border:1px solid var(--line);font-size:14px;font-weight:600;color:var(--ink2)}
+.chip.on{border-color:var(--ink);color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.search{width:100%;margin-top:10px;padding:11px 14px;border-radius:12px;border:1px solid var(--line);background:#fff;font-size:15px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px;padding:14px 0 30px}
+.card{background:var(--card);border-radius:var(--r);border:1px solid var(--line);padding:16px;text-align:left;display:flex;flex-direction:column;gap:8px;transition:transform .15s,box-shadow .15s;position:relative}
+.card:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(20,32,74,.08)}
+.card .top{display:flex;gap:12px;align-items:flex-start}
+.ico{flex:none;width:48px;height:48px;border-radius:14px;display:grid;place-items:center;font-size:26px}
+.no{font-size:12px;font-weight:800;color:var(--ink2)}
+.card h3{font-size:17px;font-weight:800;line-height:1.3;letter-spacing:-.01em}
+.team{font-size:13px;color:var(--ink2);word-break:break-all}
+.copy{font-size:14px;color:#2b3557}
+.meta{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:13px}
+.pill{padding:3px 8px;border-radius:99px;background:#eef1f8;font-weight:700;color:var(--ink2)}
+.seats{margin-left:auto;font-weight:800}
+.seats.full{color:var(--bad)}
+.bar{height:6px;background:#eef1f8;border-radius:9px;overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,#3c6ce0,#7a4cc2)}
+.mine-badge{position:absolute;top:12px;right:12px;background:var(--ok);color:#fff;font-size:12px;font-weight:800;padding:3px 8px;border-radius:99px}
+/* sheet */
+.dim{position:fixed;inset:0;background:rgba(10,16,40,.5);z-index:50;display:none}
+.sheet{position:fixed;left:0;right:0;bottom:0;max-height:92vh;overflow:auto;background:#fff;border-radius:22px 22px 0 0;z-index:51;transform:translateY(105%);transition:transform .25s ease;padding:0 0 calc(24px + env(safe-area-inset-bottom))}
+@media(min-width:760px){.sheet{left:50%;width:720px;margin-left:-360px;top:4vh;bottom:auto;max-height:92vh;border-radius:22px;transform:translateY(110vh)}}
+.sheet.on{transform:none}
+.dim.on{display:block}
+.sh-head{position:sticky;top:0;background:#fff;z-index:2;padding:12px 18px 10px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:10px}
+.grab{position:absolute;left:50%;top:6px;width:40px;height:4px;margin-left:-20px;border-radius:9px;background:#d8dde9}
+.sh-head h2{font-size:18px;font-weight:800;flex:1;line-height:1.3}
+.x{width:36px;height:36px;border-radius:50%;background:#f0f2f8;font-size:20px;line-height:36px;text-align:center}
+.sh-body{padding:16px 18px}
+.banner{border-radius:18px;padding:18px;color:#fff;position:relative;overflow:hidden}
+.banner .big{font-size:22px;font-weight:900;line-height:1.25;margin:4px 0 6px}
+.banner .sub{opacity:.92;font-size:15px}
+.banner .em{position:absolute;right:14px;bottom:6px;font-size:64px;opacity:.25}
+.sec{margin-top:18px}
+.sec h4{font-size:15px;font-weight:800;margin-bottom:8px}
+.steps{display:grid;gap:8px}
+.step{display:flex;gap:10px;align-items:flex-start;background:#f6f8fd;border-radius:12px;padding:10px 12px}
+.step b{flex:none;width:26px;height:26px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font-size:14px}
+.boxes{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:8px}
+.box{border-radius:12px;padding:12px;border:1px solid var(--line)}
+.box small{display:block;font-weight:800;font-size:13px;margin-bottom:4px}
+.box.a small{color:#2f6fd6}.box.b small{color:var(--bad)}.box.c small{color:var(--ok)}
+.note{font-size:13px;color:var(--ink2);margin-top:8px}
+.slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.slot{border:1.5px solid var(--line);border-radius:12px;padding:10px;text-align:left;background:#fff;position:relative}
+.slot .t{font-weight:800;font-size:16px}
+.slot .k{font-size:12px;color:var(--ink2);font-weight:700}
+.slot .c{font-size:13px;margin-top:2px}
+.slot.sel{border-color:var(--ink);box-shadow:0 0 0 2px var(--ink) inset}
+.slot.full{background:#f6f6f8;color:#9aa1b5}
+.slot.full .c{color:var(--bad);font-weight:800}
+.slot.mine{border-color:var(--ok);background:#eefaf6}
+.slot:disabled{cursor:not-allowed}
+.form{display:grid;gap:10px;margin-top:12px;background:#f6f8fd;border-radius:14px;padding:14px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+label{font-size:13px;font-weight:700;color:var(--ink2);display:grid;gap:4px}
+input.in{width:100%;padding:12px;border-radius:10px;border:1px solid #d3d9e8;background:#fff;font-size:16px}
+input.in:focus{outline:2px solid #3c6ce0;border-color:transparent}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:13px 18px;border-radius:12px;font-weight:800;font-size:16px;background:var(--ink);color:#fff;width:100%}
+.btn.gold{background:var(--gold);color:#1b1b1b}
+.btn.ghost{background:#eef1f8;color:var(--ink)}
+.btn.sm{padding:8px 12px;font-size:14px;width:auto}
+.btn.red{background:#fde8e8;color:#b02020}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.help{font-size:12.5px;color:var(--ink2)}
+.ticket{border-radius:18px;padding:18px;background:linear-gradient(135deg,#14204a,#3b3f8f);color:#fff;position:relative;overflow:hidden}
+.ticket:before,.ticket:after{content:"";position:absolute;top:50%;width:22px;height:22px;border-radius:50%;background:#fff;margin-top:-11px}
+.ticket:before{left:-11px}.ticket:after{right:-11px}
+.ticket .when{font-size:30px;font-weight:900;color:var(--gold);letter-spacing:-.02em}
+.ticket .who{font-size:15px;opacity:.9}
+.list{display:grid;gap:10px;padding:14px 0}
+.mi{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px;display:flex;gap:12px;align-items:center}
+.mi .when{font-size:20px;font-weight:900;color:#3c6ce0;min-width:96px}
+.mi .w{flex:1}
+.empty{text-align:center;color:var(--ink2);padding:40px 10px}
+.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translateX(-50%) translateY(200%);opacity:0;background:#111a3a;color:#fff;padding:12px 18px;border-radius:12px;font-weight:700;z-index:99;transition:transform .2s,opacity .2s;max-width:92vw;text-align:center}
+.toast.on{transform:translateX(-50%);opacity:1}
+footer{text-align:center;font-size:12.5px;color:var(--ink2);padding:20px 0 10px}
+footer a{color:var(--ink2)}
+/* admin */
+.adm table{width:100%;border-collapse:collapse;font-size:14px;background:#fff}
+.adm th,.adm td{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;vertical-align:top}
+.adm th{font-size:12.5px;color:var(--ink2)}
+.adm .num{width:64px;padding:6px;border:1px solid #d3d9e8;border-radius:8px}
+.adm .panel{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px;margin:12px 0}
+.adm .grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.adm details{background:#fff;border:1px solid var(--line);border-radius:12px;margin:8px 0}
+.adm summary{padding:10px 12px;cursor:pointer;font-weight:700}
+.adm .roster{padding:0 12px 12px}
+.adm .warn{color:#b26a00;font-weight:700}
+.hide{display:none!important}
+@media print{
+  body{background:#fff;padding:0}
+  .noprint,header.hero,.tabs,footer,.toast{display:none!important}
+  .printroster{display:block!important}
+  .pr-team{page-break-inside:avoid;margin-bottom:14px;border:1px solid #999;border-radius:8px;padding:10px}
+  .pr-team h3{font-size:15px}
+  .pr-team table{width:100%;border-collapse:collapse;font-size:12px}
+  .pr-team td,.pr-team th{border:1px solid #bbb;padding:3px 5px}
+}
+.printroster{display:none}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <span class="eyebrow">2026 천안여자고등학교 AI 박람회</span>
+    <h1>AI 부스 <em>체험 신청</em></h1>
+    <p>학생들이 직접 만든 25개 AI 체험 부스! 원하는 부스와 시간을 골라 신청하면 기다리지 않고 체험할 수 있어요.</p>
+    <div class="facts">
+      <span class="fact">📅 <b id="fDate">12. 31.(목)</b></span>
+      <span class="fact">⏰ 부스 운영 <b id="fTime">--:-- ~ --:--</b></span>
+      <span class="fact">👥 1타임 <b id="fCap">5</b>명</span>
+      <span class="fact">🎟️ 1인 최대 <b id="fMax">3</b>개 부스</span>
+    </div>
+  </div>
+</header>
+
+<nav class="tabs noprint">
+  <div class="wrap">
+    <button class="tab on" data-tab="list">부스 목록</button>
+    <button class="tab" data-tab="mine">내 신청</button>
+    <span class="sp"></span>
+    <button class="tab" data-tab="admin" id="tabAdmin" style="font-size:13px">선생님</button>
+  </div>
+</nav>
+
+<main class="wrap">
+  <div class="closed-banner" id="closedBanner">지금은 신청을 받지 않아요. 선생님 안내를 기다려 주세요.</div>
+
+  <!-- 부스 목록 -->
+  <section id="vList">
+    <div class="filters" id="filters"></div>
+    <input class="search" id="q" type="search" placeholder="부스 이름, 팀 이름, 진로로 찾기 (예: 간호사, 로봇)">
+    <div class="grid" id="grid"></div>
+  </section>
+
+  <!-- 내 신청 -->
+  <section id="vMine" class="hide">
+    <div class="panel" style="background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px;margin-top:14px">
+      <div class="row">
+        <label>학번 (5자리)<input class="in" id="mSid" inputmode="numeric" maxlength="5" placeholder="예: 10305"></label>
+        <label>비밀번호 (숫자 4자리)<input class="in" id="mPin" type="password" inputmode="numeric" maxlength="4" placeholder="처음 신청할 때 정한 번호"></label>
+      </div>
+      <button class="btn" id="mGo" style="margin-top:10px">내 신청 보기</button>
+      <p class="help" style="margin-top:8px">신청을 취소하면 그 자리는 다른 친구가 신청할 수 있어요.</p>
+    </div>
+    <div class="list" id="mList"></div>
+  </section>
+
+  <!-- 선생님 -->
+  <section id="vAdmin" class="hide adm">
+    <div class="panel noprint" id="aLogin">
+      <label>관리 비밀번호<input class="in" id="aPw" type="password" autocomplete="current-password"></label>
+      <button class="btn" id="aGo" style="margin-top:10px">들어가기</button>
+      <p class="help" style="margin-top:8px">부스 운영 신청 사이트와 같은 관리 비밀번호예요.</p>
+    </div>
+    <div id="aBody" class="hide"></div>
+  </section>
+  <div class="printroster" id="printRoster"></div>
+</main>
+
+<footer class="noprint">2026 천안여자고등학교 1학년부 · 이름과 학번은 부스 체험 확인에만 쓰고 박람회가 끝나면 지워요 · <a href="https://park-tae-hyung.github.io/CGHS-AI-EXPO/">박람회 사이트</a></footer>
+
+<div class="dim" id="dim"></div>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true"></div>
+<div class="toast" id="toast"></div>
+
+<script src="booths.js"></script>
+<script>
+const SB_URL = "https://tntywsmcdnxtqrejawbh.supabase.co";
+const SB_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InRudHl3c21jZG54dHFyZWphd2JoIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTMwMDA1NDAsImV4cCI6MjEwODU3NjU0MH0.d7aXbEOQDNO9rWLQzjL7iq31xZHgiLkcTO4PLLEe2ro";
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const store = { get(k){ try { return JSON.parse(localStorage.getItem(k)); } catch(e){ return null; } }, set(k,v){ try { localStorage.setItem(k, JSON.stringify(v)); } catch(e){} } };
+
+const ERR = {
+  CLOSED: "지금은 신청을 받지 않아요.",
+  BAD_SID: "학번 5자리를 확인해 주세요. (예: 1학년 3반 5번 → 10305)",
+  BAD_NAME: "이름을 한글로 정확히 적어 주세요.",
+  BAD_PIN: "비밀번호는 숫자 4자리예요.",
+  LOCKED: "비밀번호를 너무 많이 틀렸어요. 10분 뒤에 다시 해 주세요.",
+  NO_TEAM: "부스를 찾을 수 없어요.", NO_SLOT: "없는 타임이에요. 새로고침해 주세요.",
+  PIN_MISMATCH: "처음 신청할 때 정한 비밀번호와 달라요.",
+  NAME_MISMATCH: "이 학번으로 이미 다른 이름이 신청되어 있어요. 학번을 확인해 주세요.",
+  DUP_TEAM: "이 부스는 이미 신청했어요. 시간을 바꾸려면 [내 신청]에서 취소 후 다시 신청해요.",
+  MAX: "신청할 수 있는 부스 수를 모두 채웠어요.",
+  OVERLAP: "같은 시간에 신청한 다른 부스가 있어요. 다른 타임을 골라 주세요.",
+  FULL: "방금 마감됐어요. 다른 타임을 골라 주세요.",
+  NOT_FOUND: "신청 내역이 없어요.",
+  BAD_PW: "관리 비밀번호가 맞지 않아요.",
+  HAS_REGS: "이미 신청자가 있어서 바꿀 수 없어요. 그 부스 신청을 먼저 비우세요."
+};
+async function rpc(fn, args = {}) {
+  const r = await fetch(`${SB_URL}/rest/v1/rpc/${fn}`, { method: "POST", headers: { apikey: SB_KEY, Authorization: `Bearer ${SB_KEY}`, "Content-Type": "application/json" }, body: JSON.stringify(args) });
+  const t = await r.text(); let j = null; try { j = t ? JSON.parse(t) : null; } catch(e) {}
+  if (!r.ok) { const code = (j && (j.message || j.hint)) || "오류"; const m = Object.keys(ERR).find(k => String(code).includes(k)); throw new Error(m ? ERR[m] : "잠시 뒤 다시 시도해 주세요."); }
+  return j;
+}
+function toast(m) { const t = $("#toast"); t.textContent = m; t.classList.add("on"); clearTimeout(toast.h); toast.h = setTimeout(() => t.classList.remove("on"), 2800); }
+
+let S = null; // state
+const BY = Object.fromEntries(BOOTHS.map(b => [b.code, b]));
+let area = "all", query = "", openCode = null, pickSlot = null;
+let mine = store.get("bk_mine") || []; // [{code,slot,s,e}]
+const me = store.get("bk_me") || {};
+
+function hm(off) { const [h, m] = (S?.config.start || "10:00").split(":").map(Number); const t = h * 60 + m + off; return `${String(Math.floor(t / 60)).padStart(2, "0")}:${String(t % 60).padStart(2, "0")}`; }
+function slotTimes(t, k) { const s = k * (t.dur + S.config.prep); return { s, e: s + t.dur }; }
+function teamState(code) { return S?.teams.find(t => t.code === code); }
+
+function renderFacts() {
+  if (!S) return; const c = S.config; const d = new Date(c.date + "T00:00:00+09:00");
+  $("#fDate").textContent = `${d.getMonth() + 1}. ${d.getDate()}.(${"일월화수목금토"[d.getDay()]})`;
+  $("#fTime").textContent = `${hm(0)} ~ ${hm(c.total)}`; $("#fCap").textContent = c.cap; $("#fMax").textContent = c.max;
+  $("#closedBanner").style.display = c.open ? "none" : "block";
+}
+function renderFilters() {
+  const keys = ["all", ...Object.keys(AREAS)];
+  $("#filters").innerHTML = keys.map(k => `<button class="chip ${k === area ? "on" : ""}" data-a="${k}">${k === "all" ? "전체 25" : `${AREAS[k].n} ${AREAS[k].name}`}</button>`).join("");
+}
+function renderGrid() {
+  if (!S) { $("#grid").innerHTML = `<div class="empty">불러오는 중…</div>`; return; }
+  const q = query.trim();
+  const list = BOOTHS.filter(b => (area === "all" || b.area === area) && (!q || [b.title, b.team, b.careers, b.copy, b.intro].join(" ").includes(q)));
+  $("#grid").innerHTML = list.map(b => {
+    const t = teamState(b.code); if (!t) return "";
+    const total = t.n * S.config.cap, used = t.counts.reduce((a, c) => a + c, 0), left = total - used, A = AREAS[b.area];
+    const mineHere = mine.some(m => m.code === b.code);
+    return `<button class="card" data-code="${b.code}">
+      ${mineHere ? `<span class="mine-badge">신청함</span>` : ""}
+      <div class="top"><div class="ico" style="background:${A.c}18">${b.icon}</div>
+        <div><div class="no">${b.no}번 · ${A.name}</div><h3>${esc(b.title)}</h3><div class="team">팀 ${esc(b.team)}</div></div></div>
+      <div class="copy">${esc(b.intro)}</div>
+      <div class="meta"><span class="pill">⏱ ${t.dur}분</span><span class="pill">${t.n}타임</span><span class="pill">${TYPES[b.type]}</span>
+        <span class="seats ${left <= 0 ? "full" : ""}">${left <= 0 ? "전체 마감" : `남은 자리 ${left}/${total}`}</span></div>
+      <div class="bar"><i style="width:${total ? Math.round(used / total * 100) : 0}%"></i></div>
+    </button>`;
+  }).join("") || `<div class="empty">찾는 부스가 없어요.</div>`;
+}
+
+function openSheet(html) { $("#sheet").innerHTML = html; $("#sheet").classList.add("on"); $("#dim").classList.add("on"); document.body.style.overflow = "hidden"; $("#sheet").scrollTop = 0; }
+function closeSheet() { $("#sheet").classList.remove("on"); $("#dim").classList.remove("on"); document.body.style.overflow = ""; openCode = null; pickSlot = null; }
+$("#dim").onclick = closeSheet;
+
+function boothHTML(b) {
+  const A = AREAS[b.area];
+  return `<div class="banner" style="background:linear-gradient(135deg,${A.c},#14204a)">
+      <div style="font-size:13px;font-weight:700;opacity:.9">${b.no}번 · ${A.name} · ${TYPES[b.type]}형</div>
+      <div class="big">${esc(b.title)}</div><div class="sub">${esc(b.copy)}</div>
+      <div style="margin-top:8px;font-size:13px;opacity:.85">팀 ${esc(b.team)}</div><div class="em">${b.icon}</div></div>
+    <div class="sec"><h4>🔎 ${esc(b.intro)}</h4>
+      <div class="steps">${b.steps.map((s, i) => `<div class="step"><b>${i + 1}</b><span>${esc(s)}</span></div>`).join("")}</div></div>
+    <div class="sec boxes">
+      <div class="box a"><small>🤖 AI는 이렇게 판단해요</small>${esc(b.judge)}</div>
+      <div class="box b"><small>⚠️ AI가 틀리는 순간</small>${esc(b.fail)}</div>
+      <div class="box c"><small>🎯 이런 진로와 이어져요</small>${esc(b.careers)}</div></div>
+    ${b.note ? `<p class="note">※ ${esc(b.note)}</p>` : ""}`;
+}
+function openBooth(code) {
+  openCode = code; pickSlot = null; const b = BY[code];
+  openSheet(`<div class="sh-head"><span class="grab"></span><h2>${b.icon} ${esc(b.title)}</h2><button class="x" onclick="closeSheet()" aria-label="닫기">×</button></div>
+    <div class="sh-body">${boothHTML(b)}
+      <div class="sec"><h4>🎟️ 체험 시간 고르기 <span class="help" id="slotHelp"></span></h4><div class="slots" id="slots"></div></div>
+      <div id="formBox"></div></div>`);
+  renderSlots();
+}
+function renderSlots() {
+  const b = BY[openCode], t = teamState(openCode); if (!t || !$("#slots")) return;
+  $("#slotHelp").textContent = `· 1타임 ${t.dur}분 · ${S.config.cap}명`;
+  const myHere = mine.find(m => m.code === openCode);
+  $("#slots").innerHTML = Array.from({ length: t.n }, (_, k) => {
+    const { s, e } = slotTimes(t, k), c = t.counts[k] || 0, full = c >= S.config.cap, isMine = myHere && myHere.slot === k;
+    return `<button class="slot ${full ? "full" : ""} ${pickSlot === k ? "sel" : ""} ${isMine ? "mine" : ""}" data-k="${k}" ${full && !isMine ? "disabled" : ""}>
+      <div class="k">${k + 1}타임</div><div class="t">${hm(s)}~${hm(e)}</div>
+      <div class="c">${isMine ? "✅ 내 신청" : full ? "마감" : `${c}/${S.config.cap}명 · ${S.config.cap - c}자리 남음`}</div></button>`;
+  }).join("");
+  $$("#slots .slot").forEach(el => el.onclick = () => {
+    if (myHere) { toast("이 부스는 이미 신청했어요. [내 신청]에서 확인해요."); return; }
+    if (!S.config.open) { toast(ERR.CLOSED); return; }
+    pickSlot = +el.dataset.k; renderSlots(); renderForm();
+  });
+  if (myHere) $("#formBox").innerHTML = `<p class="note" style="margin-top:12px">✅ ${myHere.slot + 1}타임(${hm(myHere.s)}~${hm(myHere.e)})에 신청했어요. 시간을 바꾸려면 [내 신청]에서 취소한 뒤 다시 신청해요.</p>`;
+}
+function renderForm() {
+  const t = teamState(openCode), { s, e } = slotTimes(t, pickSlot);
+  $("#formBox").innerHTML = `<div class="form">
+    <div style="font-weight:800">${pickSlot + 1}타임 · ${hm(s)}~${hm(e)} 신청</div>
+    <div class="row"><label>학번 (5자리)<input class="in" id="fSid" inputmode="numeric" maxlength="5" placeholder="예: 10305" value="${esc(me.sid || "")}"></label>
+    <label>이름<input class="in" id="fName" maxlength="6" placeholder="예: 김천안" value="${esc(me.name || "")}"></label></div>
+    <label>비밀번호 (숫자 4자리)<input class="in" id="fPin" type="password" inputmode="numeric" maxlength="4" placeholder="내 신청 확인·취소할 때 써요"></label>
+    <p class="help">처음 신청할 때 정한 비밀번호를 다른 부스 신청에도 똑같이 써요. 신청은 1인 최대 ${S.config.max}개, 같은 시간대는 한 곳만 가능해요.</p>
+    <button class="btn gold" id="fGo">이 시간으로 신청하기</button></div>`;
+  $("#fGo").onclick = submit;
+  setTimeout(() => $("#formBox").scrollIntoView({ behavior: "smooth", block: "nearest" }), 50);
+}
+async function submit() {
+  const sid = $("#fSid").value.trim(), name = $("#fName").value.trim(), pin = $("#fPin").value.trim();
+  if (!/^\d{5}$/.test(sid)) return toast(ERR.BAD_SID); if (!/^[가-힣]{2,6}$/.test(name.replace(/\s/g, ""))) return toast(ERR.BAD_NAME); if (!/^\d{4}$/.test(pin)) return toast(ERR.BAD_PIN);
+  const btn = $("#fGo"); btn.disabled = true; btn.textContent = "신청하는 중…";
+  try {
+    const r = await rpc("expo_bk_register", { p_code: openCode, p_slot: pickSlot, p_sid: sid, p_name: name, p_pin: pin });
+    me.sid = sid; me.name = name.replace(/\s/g, ""); store.set("bk_me", me);
+    mine = mine.filter(m => m.code !== openCode).concat([{ code: openCode, slot: r.slot, s: r.s, e: r.e, id: r.id }]); store.set("bk_mine", mine);
+    await load(); showTicket(openCode, r.slot, r.s, r.e);
+  } catch (e) { toast(e.message); btn.disabled = false; btn.textContent = "이 시간으로 신청하기"; load(); }
+}
+function showTicket(code, slot, s, e) {
+  const b = BY[code];
+  openSheet(`<div class="sh-head"><span class="grab"></span><h2>🎉 신청 완료!</h2><button class="x" onclick="closeSheet()" aria-label="닫기">×</button></div>
+    <div class="sh-body"><div class="ticket"><div style="font-size:13px;opacity:.8">부스 체험 쿠폰 · ${b.no}번 부스</div>
+      <div style="font-size:20px;font-weight:900;margin:4px 0">${b.icon} ${esc(b.title)}</div>
+      <div class="when">${slot + 1}타임 ${hm(s)}~${hm(e)}</div>
+      <div class="who">${esc(me.sid)} ${esc(me.name)} · 팀 ${esc(b.team)}</div></div>
+      <p class="note" style="margin-top:12px">⏰ 시작 2~3분 전까지 부스 앞에 와 주세요. 늦으면 대기 중인 친구에게 자리가 넘어갈 수 있어요.<br>📱 이 화면을 캡처해 두거나 [내 신청]에서 다시 볼 수 있어요.</p>
+      <button class="btn ghost" style="margin-top:12px" onclick="closeSheet()">다른 부스 더 보기</button></div>`);
+}
+
+/* 내 신청 */
+async function loadMine() {
+  const sid = $("#mSid").value.trim(), pin = $("#mPin").value.trim();
+  if (!/^\d{5}$/.test(sid)) return toast(ERR.BAD_SID); if (!/^\d{4}$/.test(pin)) return toast(ERR.BAD_PIN);
+  try {
+    const list = await rpc("expo_bk_mine", { p_sid: sid, p_pin: pin });
+    mine = list.map(x => ({ code: x.code, slot: x.slot, s: x.s, e: x.e, id: x.id })); store.set("bk_mine", mine);
+    if (list[0]) { me.sid = sid; me.name = list[0].name; store.set("bk_me", me); }
+    $("#mList").innerHTML = list.length ? list.map(x => { const b = BY[x.code]; return `<div class="mi"><div class="when">${hm(x.s)}<div style="font-size:12px;color:var(--ink2);font-weight:700">~${hm(x.e)} · ${x.slot + 1}타임</div></div>
+      <div class="w"><div style="font-weight:800">${b ? b.icon + " " + esc(b.title) : x.code}</div><div class="team">${b ? b.no + "번 · 팀 " + esc(b.team) : ""}</div></div>
+      <button class="btn sm red" data-id="${x.id}">취소</button></div>`; }).join("") : `<div class="empty">아직 신청한 부스가 없어요.</div>`;
+    $$("#mList [data-id]").forEach(el => el.onclick = async () => {
+      if (!confirm("이 신청을 취소할까요? 자리는 다른 친구에게 넘어가요.")) return;
+      try { await rpc("expo_bk_cancel", { p_sid: sid, p_pin: pin, p_id: +el.dataset.id }); toast("취소했어요"); await load(); loadMine(); } catch (e) { toast(e.message); }
+    });
+    renderGrid();
+  } catch (e) { toast(e.message); }
+}
+$("#mGo").onclick = loadMine;
+
+/* 탭 */
+function setTab(k) {
+  $$(".tab").forEach(t => t.classList.toggle("on", t.dataset.tab === k));
+  $("#vList").classList.toggle("hide", k !== "list"); $("#vMine").classList.toggle("hide", k !== "mine"); $("#vAdmin").classList.toggle("hide", k !== "admin");
+  if (k === "mine" && me.sid) $("#mSid").value = me.sid;
+  history.replaceState(null, "", k === "list" ? location.pathname : "#" + k);
+}
+$$(".tab").forEach(t => t.onclick = () => setTab(t.dataset.tab));
+$("#filters").onclick = e => { const c = e.target.closest(".chip"); if (!c) return; area = c.dataset.a; renderFilters(); renderGrid(); };
+$("#q").oninput = e => { query = e.target.value; renderGrid(); };
+$("#grid").onclick = e => { const c = e.target.closest(".card"); if (c) openBooth(c.dataset.code); };
+
+/* 상태 불러오기 */
+async function load() {
+  try { S = await rpc("expo_bk_state"); renderFacts(); renderGrid(); if (openCode && $("#slots")) renderSlots(); }
+  catch (e) { if (!S) $("#grid").innerHTML = `<div class="empty">연결이 원활하지 않아요. 잠시 뒤 새로고침해 주세요.</div>`; }
+}
+setInterval(() => { if (!document.hidden) load(); }, 15000);
+document.addEventListener("visibilitychange", () => { if (!document.hidden) load(); });
+
+/* ===== 선생님 ===== */
+let PW = null, AD = null;
+$("#aGo").onclick = async () => { PW = $("#aPw").value; try { AD = await rpc("expo_bk_admin", { p_pw: PW }); S = AD; renderAdmin(); } catch (e) { PW = null; toast(e.message); } };
+async function adminCall(fn, args) { try { AD = await rpc(fn, Object.assign({ p_pw: PW }, args)); S = AD; renderFacts(); renderGrid(); renderAdmin(); toast("저장했어요"); } catch (e) { toast(e.message); } }
+function renderAdmin() {
+  $("#aLogin").classList.add("hide"); const box = $("#aBody"); box.classList.remove("hide");
+  const c = AD.config, regs = AD.regs || [], url = location.origin + location.pathname;
+  const byCode = {}; regs.forEach(r => (byCode[r.code] = byCode[r.code] || []).push(r));
+  const rows = BOOTHS.map(b => { const t = teamState(b.code); if (!t) return ""; const n = (byCode[b.code] || []).length;
+    return `<tr><td>${b.no}</td><td><b>${esc(b.title)}</b><br><span class="team">${esc(b.team)}</span></td>
+      <td><input class="num" type="number" min="2" max="60" value="${t.dur}" data-dur="${b.code}"> 분</td>
+      <td>${t.n}타임<br><span class="help">${hm(0)}~${hm(slotTimes(t, t.n - 1).e)}</span></td><td>${n}/${t.n * c.cap}</td></tr>`; }).join("");
+  const rosters = BOOTHS.map(b => { const t = teamState(b.code); if (!t) return ""; const list = byCode[b.code] || [];
+    return `<details><summary>${b.no}. ${esc(b.title)} — ${list.length}명</summary><div class="roster">
+      ${Array.from({ length: t.n }, (_, k) => { const { s, e } = slotTimes(t, k); const ps = list.filter(r => r.slot === k);
+        return `<div style="margin:8px 0"><b>${k + 1}타임 ${hm(s)}~${hm(e)}</b> (${ps.length}/${c.cap})<br>${ps.map(r => `<span style="display:inline-flex;gap:4px;align-items:center;margin:3px 6px 0 0;background:#f2f4fa;border-radius:8px;padding:3px 8px">${esc(r.sid)} ${esc(r.name)} <button class="del" data-id="${r.id}" title="삭제" style="color:#b02020;font-weight:800">×</button></span>`).join("") || '<span class="help">없음</span>'}</div>`; }).join("")}
+      ${list.length ? `<button class="btn sm red" data-clear="${b.code}">이 부스 신청 모두 비우기</button>` : ""}</div></details>`; }).join("");
+  box.innerHTML = `<div class="panel noprint"><h3 style="margin-bottom:10px">⚙️ 운영 설정</h3><div class="grid2">
+      <label>부스 운영 시작<input class="in" type="time" id="cStart" value="${c.start}"></label>
+      <label>운영 시간(분)<input class="in" type="number" id="cTotal" value="${c.total}"></label>
+      <label>타임 사이 준비(분)<input class="in" type="number" id="cPrep" value="${c.prep}"></label>
+      <label>타임당 정원(명)<input class="in" type="number" id="cCap" value="${c.cap}"></label>
+      <label>1인 최대 신청(개)<input class="in" type="number" id="cMax" value="${c.max}"></label>
+      <label>신청 받기<select class="in" id="cOpen"><option value="1" ${c.open ? "selected" : ""}>열기</option><option value="0" ${!c.open ? "selected" : ""}>닫기(마감)</option></select></label></div>
+      <button class="btn" id="cSave" style="margin-top:12px">설정 저장</button>
+      <p class="help" style="margin-top:6px">운영 시간·준비 시간은 신청자가 한 명도 없을 때만 바꿀 수 있어요(타임 시각이 바뀌기 때문). 시작 시각은 언제든 바꿀 수 있어요.</p></div>
+    <div class="panel noprint"><h3>📲 신청 주소 · QR</h3><p style="word-break:break-all;margin:6px 0"><b>${esc(url)}</b></p>
+      <img src="qr.png" alt="신청 사이트 QR" style="width:160px;height:160px;border:1px solid var(--line);border-radius:8px"><p class="help"><a href="qr.png" download>QR 이미지 받기</a> · <a href="qr_poster.pdf" target="_blank">인쇄용 A4 포스터(PDF)</a></p></div>
+    <div class="panel noprint"><h3 style="margin-bottom:6px">⏱ 부스별 체험 시간 (1타임 길이)</h3>
+      <p class="help" style="margin-bottom:8px">숫자를 고치고 바깥을 누르면 바로 저장돼요. 신청자가 있는 부스는 먼저 비워야 바꿀 수 있어요. 타임 수 = (운영 ${c.total}분 + 준비 ${c.prep}분) ÷ (체험 + 준비 ${c.prep}분)의 몫</p>
+      <div style="overflow-x:auto"><table><tr><th>#</th><th>부스</th><th>1타임</th><th>타임 수</th><th>신청</th></tr>${rows}</table></div></div>
+    <div class="panel noprint"><h3 style="margin-bottom:6px">📋 신청 명단 (총 ${regs.length}명)</h3>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px"><button class="btn sm" id="aCsv">엑셀(CSV) 내려받기</button><button class="btn sm ghost" id="aPrint">부스별 명단 인쇄</button><button class="btn sm ghost" id="aRefresh">새로고침</button></div>
+      ${rosters}</div>`;
+  $("#cSave").onclick = () => adminCall("expo_bk_admin_config", { p_start: $("#cStart").value, p_open: $("#cOpen").value === "1", p_max: +$("#cMax").value, p_cap: +$("#cCap").value, p_total: +$("#cTotal").value, p_prep: +$("#cPrep").value });
+  $$("[data-dur]").forEach(el => el.onchange = () => adminCall("expo_bk_admin_dur", { p_code: el.dataset.dur, p_dur: +el.value }));
+  $$(".del").forEach(el => el.onclick = () => { if (confirm("이 신청을 삭제할까요?")) adminCall("expo_bk_admin_del", { p_id: +el.dataset.id, p_code: null }); });
+  $$("[data-clear]").forEach(el => el.onclick = () => { if (confirm("이 부스의 신청을 모두 지울까요? 되돌릴 수 없어요.")) adminCall("expo_bk_admin_del", { p_id: null, p_code: el.dataset.clear }); });
+  $("#aRefresh").onclick = () => adminCall("expo_bk_admin", {});
+  $("#aCsv").onclick = () => downloadCsv(regs);
+  $("#aPrint").onclick = () => printRoster(byCode);
+}
+function downloadCsv(regs) {
+  const head = ["부스번호", "부스", "팀", "타임", "시간", "학번", "이름", "신청 시각"];
+  const lines = regs.map(r => { const b = BY[r.code], t = teamState(r.code), { s, e } = slotTimes(t, r.slot);
+    return [b?.no, b?.title, b?.team, r.slot + 1, `${hm(s)}~${hm(e)}`, r.sid, r.name, new Date(r.at).toLocaleString("ko-KR")]; })
+    .sort((a, b) => a[0] - b[0] || a[3] - b[3]);
+  const csv = "\ufeff" + [head, ...lines].map(r => r.map(v => `"${String(v ?? "").replace(/"/g, '""')}"`).join(",")).join("\r\n");
+  const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8" })); a.download = "AI박람회_부스체험_신청명단.csv"; a.click();
+}
+function printRoster(byCode) {
+  $("#printRoster").innerHTML = `<h2 style="margin-bottom:10px">2026 천안여고 AI 박람회 · 부스별 체험 신청 명단</h2>` + BOOTHS.map(b => { const t = teamState(b.code); if (!t) return ""; const list = byCode[b.code] || [];
+    return `<div class="pr-team"><h3>${b.no}. ${esc(b.title)} (팀 ${esc(b.team)}) · 1타임 ${t.dur}분</h3><table><tr><th>타임</th><th>시간</th><th>신청자 (학번 이름)</th><th>출석</th></tr>
+      ${Array.from({ length: t.n }, (_, k) => { const { s, e } = slotTimes(t, k); const ps = list.filter(r => r.slot === k);
+        return `<tr><td>${k + 1}</td><td>${hm(s)}~${hm(e)}</td><td>${ps.map(r => `${esc(r.sid)} ${esc(r.name)}`).join(", ") || "-"}</td><td></td></tr>`; }).join("")}</table></div>`; }).join("");
+  window.print();
+}
+
+/* 시작 */
+renderFilters(); renderGrid(); load();
+if (location.hash === "#mine") setTab("mine"); else if (location.hash === "#admin") setTab("admin");
+const qp = new URLSearchParams(location.search).get("b"); // ?b=번호 로 특정 부스 바로 열기
+if (qp) { const b = BOOTHS.find(x => String(x.no) === qp || x.code === qp); if (b) { const w = setInterval(() => { if (S) { clearInterval(w); openBooth(b.code); } }, 200); } }
+</script>
+</body>
+</html>
