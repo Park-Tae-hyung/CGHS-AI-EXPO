@@ -190,7 +190,7 @@ footer a{color:var(--ink2)}
 .guide .gs .ic{flex:none;width:44px;height:44px;border-radius:12px;background:#fff;color:#0a84ff;display:grid;place-items:center}
 .guide .gs small{display:block;font-size:13px;font-weight:700;color:#cbd5f5}
 .guide .close{margin-top:18px;background:#fff;color:#14204a}
-.guide .arrow{position:fixed;right:10px;bottom:calc(14px + env(safe-area-inset-bottom));text-align:center;font-weight:900;color:var(--gold);font-size:15px;animation:bob 1.2s ease-in-out infinite}
+.guide .arrow{position:fixed;left:10px;bottom:calc(14px + env(safe-area-inset-bottom));text-align:center;font-weight:900;color:var(--gold);font-size:15px;animation:bob 1.2s ease-in-out infinite}
 .guide .arrow i{display:block;font-style:normal;font-size:40px;line-height:1}
 @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(8px)}}
 .nbox{margin-top:14px;border-radius:16px;padding:14px;background:linear-gradient(135deg,#0a1a6b,#1036c9);color:#fff}
@@ -720,11 +720,11 @@ async function showGuide() {
       <div class="gs"><span class="k">3</span><span>Safari에서 다시 <b>홈 화면에 추가하기</b> 버튼을 눌러요</span></div>
       <button class="btn close" type="button">알겠어요</button>`
     : `<h3>홈 화면에 추가하면<br><em>체험 5분 전 알림</em>이 와요!</h3>
-      <div class="gs"><span class="k">1</span><span class="ic">${menuSvg}</span><span>아래 주소창 옆 <b>작대기 3개(☰) 버튼</b>을 누른 뒤 <b>공유</b>(□↑)를 눌러요</span></div>
+      <div class="gs"><span class="k">1</span><span class="ic">${menuSvg}</span><span>아래 주소창 <b>왼쪽</b>의 <b>작대기 3개(☰) 버튼</b>을 누른 뒤 <b>공유</b>(□↑)를 눌러요</span></div>
       <div class="gs"><span class="k">2</span><span class="ic">${plusSvg}</span><span>아래로 내려 <b>'홈 화면에 추가'</b>를 누르고 <b>추가</b><small>안 보이면 맨 아래 '더 보기'를 눌러요 · '웹 앱으로 열기'는 켜 둔 채로</small></span></div>
       <div class="gs"><span class="k">3</span><span class="ic" style="background:#14204a"><img src="icon-180.png" alt="" style="width:44px;height:44px;border-radius:12px"></span><span>홈 화면의 <b>'AI 부스'</b>로 열고<br>[내 신청] → <b>5분 전 알림 켜기</b></span></div>
       <button class="btn close" type="button">알겠어요</button>
-      <div class="arrow">주소창 옆 ☰ 버튼<i>↓</i></div>`;
+      <div class="arrow">주소창 왼쪽 ☰ 버튼<i>↓</i></div>`;
   g.classList.add("on");
   g.querySelector(".close").onclick = () => g.classList.remove("on");
 }
