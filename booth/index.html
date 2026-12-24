@@ -193,6 +193,12 @@ footer a{color:var(--ink2)}
 .guide .arrow{position:fixed;left:10px;bottom:calc(14px + env(safe-area-inset-bottom));text-align:center;font-weight:900;color:var(--gold);font-size:15px;animation:bob 1.2s ease-in-out infinite}
 .guide .arrow i{display:block;font-style:normal;font-size:40px;line-height:1}
 @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(8px)}}
+.cancel-tip{margin-top:14px;border-radius:16px;padding:14px;background:#fff5e0;border:1.5px solid #ffd27a}
+.cancel-tip b{display:block;font-size:16px;font-weight:900;color:#7a4a00}
+.cancel-tip p{font-size:13.5px;color:#7a5a20;font-weight:700;margin-top:2px}
+.cancel-tip .btn{margin-top:10px;background:#14204a}
+.mine-tip{display:flex;align-items:center;gap:10px;width:100%;margin-top:10px;padding:11px 14px;border-radius:14px;background:#fff;border:1px solid var(--line);font-size:14.5px;font-weight:800;color:var(--ink);text-align:left}
+.mine-tip .go{margin-left:auto;color:#234ec2;font-weight:900;white-space:nowrap}
 .nbox{margin-top:14px;border-radius:16px;padding:14px;background:linear-gradient(135deg,#0a1a6b,#1036c9);color:#fff}
 .nbox h5{font-size:16px;font-weight:900;margin-bottom:4px}
 .nbox p{font-size:13.5px;color:#d7e2ff;margin:4px 0}
@@ -264,6 +270,7 @@ footer a{color:var(--ink2)}
 <main class="wrap">
   <div class="banner-msg bad" id="closedBanner">지금은 신청을 받지 않아요. 선생님 안내를 기다려 주세요.</div>
   <div id="a2hsTop"></div>
+  <button class="mine-tip" id="mineTip" type="button"><span>✅ 신청한 부스 <b>확인·취소</b>는 [내 신청]에서 할 수 있어요</span><span class="go">내 신청 ›</span></button>
   <div class="banner-msg info" id="gradeBanner">먼저 위에서 <b>학년</b>을 골라 주세요. 2학년은 오전(11:00~), 1학년은 오후(14:50~)에 체험해요.</div>
 
   <section id="vList">
@@ -501,6 +508,8 @@ function showTicket(code, sess, slot, s, e) {
         <div class="when">${hm(sess, s)}~${hm(sess, e)}</div><div style="font-weight:800;opacity:.9">${sessName(sess)} · ${slot + 1}타임</div></div>
       <div class="who">${esc(me.sid)} ${esc(me.name)} · 팀 ${esc(b.team)}</div></div>
       <div class="nbox" id="nbox"></div>
+      <div class="cancel-tip"><b>🙏 못 오게 되면 꼭 취소해 주세요</b><p>취소하면 다른 친구가 그 자리를 신청할 수 있어요. [내 신청]에서 언제든 확인·취소할 수 있어요.</p>
+        <button class="btn" type="button" onclick="goMine()">📋 내 신청 확인·취소하기</button></div>
       <p class="note" style="margin-top:12px">⏰ 시작 2~3분 전까지 부스 앞에 와 주세요. 늦으면 기다리는 친구에게 자리가 넘어갈 수 있어요.<br>📱 이 화면을 캡처해 두거나 [내 신청]에서 다시 볼 수 있어요.</p>
       <button class="btn ghost" style="margin-top:12px" onclick="closeSheet()">다른 부스 더 보기</button></div>`);
   renderNotify(me.sid, PIN);
@@ -534,6 +543,13 @@ function setTab(k) {
   history.replaceState(null, "", k === "list" ? location.pathname + location.search : "#" + k);
 }
 $$(".tab").forEach(t => t.onclick = () => setTab(t.dataset.tab));
+function goMine() { // 쿠폰 화면·안내 띠에서 [내 신청]으로 바로 가기 (방금 신청했다면 바로 목록까지)
+  closeSheet();
+  setTab("mine"); window.scrollTo(0, 0);
+  if (me.sid) $("#mSid").value = me.sid;
+  if (PIN && me.sid) { $("#mPin").value = PIN; loadMine(); } else setTimeout(() => (me.sid ? $("#mPin") : $("#mSid")).focus(), 100);
+}
+$("#mineTip").onclick = goMine;
 $("#filters").onclick = e => { const c = e.target.closest(".chip"); if (!c) return; cat = c.dataset.a; renderFilters(); renderGrid(); };
 $("#q").oninput = e => { query = e.target.value; renderGrid(); };
 $("#grid").onclick = e => { const c = e.target.closest(".card"); if (c) openBooth(c.dataset.code); };
