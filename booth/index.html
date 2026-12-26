@@ -233,6 +233,21 @@ footer a{color:var(--ink2)}
 .nbox ol{margin:6px 0 2px 20px;font-size:14px;font-weight:700}
 .nbox .two{display:flex;gap:6px;flex-wrap:wrap}.nbox .two .btn{flex:1;width:auto}
 .panel{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px;margin:14px 0}
+@media(max-width:430px){
+  .sparkle{display:none}
+  .hero .wrap{align-items:flex-start;gap:12px;padding-top:14px;padding-bottom:14px}
+  .tabno{width:64px;height:64px;box-shadow:4px 0 0 0 var(--cyan)}
+  .tabno small{font-size:8.5px}.tabno b{font-size:25px}
+  .hero p{font-size:13.5px;margin-top:3px;word-break:keep-all}
+  .hero .sch{gap:5px;margin-top:8px}
+  .hero .sch span{font-size:12px;padding:3px 8px}
+}
+@media(max-width:360px){
+  .hero h1{font-size:24px}
+  .tabs .sp{display:none}
+  .grade{width:100%}
+  .grade button{flex:1;padding:8px 6px;font-size:15px}
+}
 /* admin */
 .adm table{width:100%;border-collapse:collapse;font-size:14px;background:#fff}
 .adm th,.adm td{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;vertical-align:top}
@@ -286,8 +301,8 @@ footer a{color:var(--ink2)}
     <button class="tab" data-tab="mine">내 신청</button>
     <span class="sp"></span>
     <div class="grade" id="grade" role="group" aria-label="학년 선택">
-      <button data-g="1">1학년 <small>오후</small></button>
       <button data-g="2">2학년 <small>오전</small></button>
+      <button data-g="1">1학년 <small>오후</small></button>
     </div>
   </div>
 </nav>
